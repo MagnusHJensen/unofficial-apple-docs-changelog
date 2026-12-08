@@ -36,6 +36,7 @@ Monitor device state using status reports.
 ### Device property items
 
 - [StatusDeviceBatteryHealth](/documentation/devicemanagement/statusdevicebatteryhealth) - The status item that reports the device’s battery health.
+- [StatusDeviceBatteryShipMode](/documentation/devicemanagement/statusdevicebatteryshipmode) - The status item that reports the device’s battery ship mode.
 - [StatusDeviceModelFamily](/documentation/devicemanagement/statusdevicemodelfamily) - The status item that reports the device’s hardware model family.
 - [StatusDeviceModelIdentifier](/documentation/devicemanagement/statusdevicemodelidentifier) - The status item that reports the device’s hardware model identifier.
 - [StatusDeviceModelMarketingName](/documentation/devicemanagement/statusdevicemodelmarketingname) - The status item that reports the device’s model marketing name.

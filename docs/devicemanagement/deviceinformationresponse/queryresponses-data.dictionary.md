@@ -33,6 +33,15 @@ If `true`, the device is sharing app analytics. Requires the Device Information 
 
 Available: iOS 9.3+ | iPadOS 9.3+ | visionOS 1.1+ | watchOS 10+
 
+### AuthenticatedTemporarySession
+
+- **Type:** `boolean`
+- **Required:** No
+
+If `true`, Authenticated Guest Mode is turned on.
+
+Available: iOS 27.3+ | iPadOS 27.3+
+
 ### AutoSetupAdminAccounts
 
 - **Type:** `[DeviceInformationResponse.QueryResponses.AutoSetupAdminAccountsItem]`
@@ -821,6 +830,15 @@ Available: iOS 14+ | iPadOS 14+ | tvOS 14+ | visionOS 1.1+ | watchOS 10+
 - **Required:** No
 
 The unique identifier of the device.
+
+### UseManagedAccountPasswordAsDevicePasscode
+
+- **Type:** `boolean`
+- **Required:** No
+
+If `true`, the password of the Managed Apple Account is used as the device passcode.
+
+Available: iOS 27.3+ | iPadOS 27.3+
 
 ### UserSessionTimeout
 

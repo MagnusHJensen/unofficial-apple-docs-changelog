@@ -18,6 +18,7 @@ Configure devices using declarative device management.
 - [AppManaged](/documentation/devicemanagement/appmanaged) - The declaration to configure a managed app.
 - [AppSettings](/documentation/devicemanagement/appsettings) - The declaration to configure app settings.
 - [AudioAccessorySettings](/documentation/devicemanagement/audioaccessorysettings) - The declaration to configure audio accessory settings.
+- [BatterySettings](/documentation/devicemanagement/batterysettings) - The declaration to configure battery settings.
 - [ContentCaching](/documentation/devicemanagement/contentcaching) - The declaration to configure the Content Caching service.
 - [DiskManagementSettings](/documentation/devicemanagement/diskmanagementsettings) - The declaration to configure disk management settings on the device.
 - [ExtensibleSSO](/documentation/devicemanagement/extensiblesso) - The declaration to configure Extensible Single Sign-On.

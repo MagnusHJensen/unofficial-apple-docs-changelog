@@ -12,7 +12,7 @@ The payload that configures an app extension that performs single sign-on (SSO).
 - **Required:** No
 - **Allowed Values:** `Password`, `UserSecureEnclaveKey`, `SmartCard`, `OpenID`
 
-The Platform SSO authentication method the extension uses. Requires that the SSO Extension also supports the method. Don’t use this. Use the `AuthenticationMethod` key in the `PlatformSSO` dictionary instead.
+The Platform SSO authentication method the extension uses. Requires the SSO extension to also support the method. Don’t use this. Use the `AuthenticationMethod` key in the `PlatformSSO` dictionary instead.
 
 Available: macOS 13+
 Deprecated: macOS 14+

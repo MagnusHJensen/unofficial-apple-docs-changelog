@@ -101,6 +101,8 @@ The system:
 
 Specify `com.apple.configuration.extensible-sso` as the declaration type.
 
+The device installs only one configuration with a `PlatformSSO` key present. The device rejects any additional configurations with a `PlatformSSO` key.
+
 ### Configuration availability
 
 ### Configuration examples

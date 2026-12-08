@@ -33,6 +33,15 @@ The key to determine whether the device is sharing app analytics. Requires the D
 
 Available: iOS 9.3+ | iPadOS 9.3+ | visionOS 1.1+ | watchOS 10+
 
+### AuthenticatedTemporarySession
+
+- **Type:** `string`
+- **Required:** No
+
+If `true`, Authenticated Guest Mode is turned on.
+
+Available: iOS 27.3+ | iPadOS 27.3+
+
 ### AutoSetupAdminAccounts
 
 - **Type:** `string`
@@ -765,6 +774,15 @@ Available: iOS 14+ | iPadOS 14+ | macOS 26+ | tvOS 14+ | visionOS 2+ | watchOS 1
 - **Required:** No
 
 The key to get the unique identifier of the device.
+
+### UseManagedAccountPasswordAsDevicePasscode
+
+- **Type:** `string`
+- **Required:** No
+
+If `true`, the password of the Managed Apple Account is used as the device passcode.
+
+Available: iOS 27.3+ | iPadOS 27.3+
 
 ### UserSessionTimeout
 

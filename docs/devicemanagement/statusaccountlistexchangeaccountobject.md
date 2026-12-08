@@ -49,6 +49,31 @@ A Boolean value that indicates whether the Reminders app displays reminders for 
 
 The identifier of the declaration that installed the account. Only present if a declaration installed the account.
 
+### graph-migration-state
+
+- **Type:** `StatusAccountListExchangeGraphMigrationStateObject`
+- **Required:** No
+
+The state of this account’s data migration from Exchange Web Services to the Microsoft Graph API. Each key is only present when the device reports a migration state for the corresponding data.
+
+Available: macOS 27.3+
+
+### graph-support
+
+- **Type:** `string`
+- **Required:** No
+- **Allowed Values:** `unknown`, `supported`, `unsupported`
+
+Indicates if the account’s mailbox supports the Microsoft Graph API. This key is present only for an account that uses Exchange Web Services. The support has the following values:
+
+- `unknown`: The device hasn’t classified the mailbox.
+- `supported`: The mailbox supports the Microsoft Graph API.
+- `unsupported`: The mailbox doesn’t support the Microsoft Graph API.
+
+The device can reclassify a mailbox later, so `unsupported` isn’t permanent.
+
+Available: macOS 27.3+
+
 ### hostname
 
 - **Type:** `string`
@@ -77,6 +102,20 @@ A Boolean value that indicates whether the Mail app displays mail for this accou
 
 The server port for the account.
 
+### protocol-type
+
+- **Type:** `string`
+- **Required:** No
+- **Allowed Values:** `EAS`, `EWS`, `Graph`
+
+The protocol the account uses to communicate with the Exchange server, with the following possible values:
+
+- `EAS`: Exchange ActiveSync
+- `EWS`: Exchange Web Services
+- `Graph`: Microsoft Graph API
+
+Available: iOS 27.3+ | iPadOS 27.3+ | macOS 27.3+ | visionOS 27.3+
+
 ### username
 
 - **Type:** `string`
@@ -90,4 +129,10 @@ The user name for the account.
 - **Required:** No
 
 The name of the account.
+
+## Topics
+
+### Objects
+
+- [StatusAccountListExchangeGraphMigrationStateObject](/documentation/devicemanagement/statusaccountlistexchangegraphmigrationstateobject) - The state of this account’s data migration from Exchange Web Services to the Microsoft Graph API. Each key is only present when the device reports a migration state for the corresponding data.
 

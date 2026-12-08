@@ -19,5 +19,5 @@ If `true`, the system detects the password during web authentication and synchro
 - **Type:** `[string]`
 - **Required:** No
 
-The set of allowed hosts that the system can load in the PSSO web view. Required if `AuthenticationMethod` is set to `OpenID`, or `UserCreation.AuthenticationMethods` contains `OpenID`.
+The set of allowed hosts that the system can load in the PSSO web view. Required if `AuthenticationMethod` is set to `OpenID`, or `UserCreation.NewUserAuthenticationMethods` contains `OpenID`.
 

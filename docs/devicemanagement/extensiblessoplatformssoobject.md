@@ -43,7 +43,12 @@ If `true`, the system includes the device UDID and serial number in Platform SSO
 - **Required:** No
 - **Allowed Values:** `Password`, `UserSecureEnclaveKey`, `SmartCard`, `OpenID`
 
-The Platform SSO authentication method to use with the extension. Requires that the SSO Extension also support the method.
+The Platform SSO authentication method to use with the extension. Requires the SSO extension to also support the method. Allowed values:
+
+- `Password`: The account uses a password for authentication.
+- `UserSecureEnclaveKey`: The account uses a Secure Enclave-backed key for authentication.
+- `SmartCard`: The account uses a smart card for authentication.
+- `OpenID`: The account uses OpenID for authentication. Requires `UseSharedDeviceKeys` to be `true`.
 
 ### Authorization
 

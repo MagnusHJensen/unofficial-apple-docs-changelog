@@ -12,7 +12,7 @@ Settings for creating new users via Platform SSO.
 - **Required:** No
 - **Default:** `false`
 
-Enables creating users at the Login Window with an `AuthenticationMethod` of either `Password` or `SmartCard`. Requires that `UseSharedDeviceKeys` is `true`.
+Enables creating users at the Login Window with an `AuthenticationMethod` of either `Password` or `SmartCard`. Requires `UseSharedDeviceKeys` to be `true`.
 
 ### EnableFirstUserDuringSetup
 
@@ -28,7 +28,7 @@ If `true`, the device uses Platform SSO to create the first user account on the 
 - **Required:** No
 - **Default:** `false`
 
-If `true`, the system enables the PlatformSSO registration process during Setup Assistant on devices running macOS 26 and later. Set this key to `true` when configuring PlatformSSO before enrollment using the `com.apple.psso.required` error response.
+If `true`, the system enables the Platform SSO registration process during Setup Assistant. Set this key to `true` when you use the `com.apple.psso.required` error response to configure Platform SSO before enrollment. Requires `UseSharedDeviceKeys` to be `true`.
 
 ### NewUserAuthenticationMethods
 
@@ -49,7 +49,7 @@ The permission to apply to newly created accounts at login. Allowed values:
 - `Standard`: The account is a standard user.
 - `Admin`: The system adds the account to the local administrators group.
 - `Groups`: The system assigns groups to the account using `Authorization.AdministratorGroups`, `Authorization.AdditionalGroups`, or `Authorization.AuthorizationGroups`.
-- `Temporary`: The system uses a temporary session configuration for newly created accounts at login.
+- `Temporary`: The system uses a temporary session configuration for newly created accounts at login. Requires `UseSharedDeviceKeys` to be `true`.
 
 ### TemporarySessionQuickLogin
 

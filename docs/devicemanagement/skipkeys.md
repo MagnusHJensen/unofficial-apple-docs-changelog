@@ -197,7 +197,7 @@ Available: iOS 18+ | iPadOS 18+ | macOS 15+ | visionOS 26+
 
 The key to skip the Keyboard pane. This pane isn’t always skippable because it appears before the device retrieves the Cloud Configuration from the server.
 
-Available: iOS 13+ | iPadOS 13+
+Available: iOS 13+ | iPadOS 13+ | macOS 15+
 
 ### LiquidGlass
 
@@ -282,6 +282,15 @@ The key to skip the privacy pane.
 
 Available: iOS 11.3+ | iPadOS 11.3+ | macOS 10.13.4+ | tvOS 11.3+ | visionOS 26+
 
+### RemoteTutorial
+
+- **Type:** `string`
+- **Required:** No
+
+The key to skip the Siri Remote tutorial screen, which shows how to navigate Apple TV using the Siri Remote. Apple TV shows this screen only when a supported Siri Remote is connected.
+
+Available: tvOS 27.3+
+
 ### Restore
 
 - **Type:** `string`
@@ -354,6 +363,15 @@ The key to disable Siri.
 
 Available: iOS 7+ | iPadOS 7+ | macOS 10.12+ | tvOS 10.2+ | visionOS 26+
 
+### SiriMic
+
+- **Type:** `string`
+- **Required:** No
+
+The key to skip the “Speak Directly to Siri” screen, which sets up Siri voice activation through the Apple TV microphone. Skipping Siri also skips this screen.
+
+Available: tvOS 27.3+
+
 ### SoftwareUpdate
 
 - **Type:** `string`
@@ -361,7 +379,7 @@ Available: iOS 7+ | iPadOS 7+ | macOS 10.12+ | tvOS 10.2+ | visionOS 26+
 
 The key to skip the mandatory software update screen.
 
-Available: iOS 12+ | iPadOS 12+ | macOS 15.4+ | visionOS 26+
+Available: iOS 12+ | iPadOS 12+ | macOS 15.4+ | tvOS 27.3+ | visionOS 26+
 
 ### SpokenLanguage
 
@@ -377,9 +395,9 @@ Available: iOS 13+ | iPadOS 13+
 - **Type:** `string`
 - **Required:** No
 
-The key to skip the Tap To Set Up option in Apple TV related to using an iOS device to set up your Apple TV.
+The key to skip the Tap To Set Up option in Apple TV related to using an iOS device to set up your Apple TV. On macOS, skips the Quickly Set Up Mac pane in Setup Assistant, which offers to use an iPhone or iPad to set up the Mac. This pane isn’t always skippable because it appears before the device retrieves the Cloud Configuration from the server. If the key gets applied after the user has started the process to set up their device with iPhone or iPad, only Wi-Fi settings and, on macOS, the user name are applied, transferring other data is cancelled.
 
-Available: tvOS 10.2+
+Available: macOS 15.4+ | tvOS 10.2+
 
 ### TermsOfAddress
 
@@ -489,7 +507,7 @@ Removed: iOS 26.1+ | iPadOS 26.1+
 
 The key to skip the Get Started pane.
 
-Available: iOS 13+ | iPadOS 13+ | macOS 15+ | visionOS 26+
+Available: iOS 13+ | iPadOS 13+ | macOS 15+ | tvOS 27.3+ | visionOS 26+
 
 ### Zoom
 
@@ -499,5 +517,5 @@ Available: iOS 13+ | iPadOS 13+ | macOS 15+ | visionOS 26+
 The key to skip zoom setup.
 
 Available: iOS 8.3+ | iPadOS 8.3+ | visionOS 26+
-Deprecated: iOS 17+ | iPadOS 17+
+Removed: iOS 17+ | iPadOS 17+
 

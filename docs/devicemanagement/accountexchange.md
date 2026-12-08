@@ -40,12 +40,13 @@ If `true`, activates the address book service for this account.
 
 - **Type:** `[string]`
 - **Required:** Yes
-- **Allowed Values:** `EAS`, `EWS`
+- **Allowed Values:** `EAS`, `EWS`, `Graph`
 
 The set of protocol types to enable on the Exchange server, in order of preference. This is an array of unique strings with possible values:
 
 - `EAS:` Exchange ActiveSync
 - `EWS:` Exchange Web Services
+- `Graph:` Microsoft Graph
 
 If the device supports one or more of the listed protocol types, it sets up an account for the first supported type.
 
@@ -210,6 +211,45 @@ The name that apps show to the user for this Exchange account. If not present, t
 ## Discussion
 
 Specify `com.apple.configuration.account.exchange` as the declaration type.
+
+### Updating accounts
+
+When the device applies an updated configuration to an existing account, the device has to recreate the account (remove the old one and add a new one) when significant properties of the account change. That process discards any data in the existing account, and the new account reloads the data from the server. The device does an in-place account update when there are no changes to the significant properties, and it preserves the existing account data. The device recreates the account when updating if any of the following significant properties in the configuration change:
+
+For `EAS`:
+
+- `HostName`
+- the user name
+
+For `EWS`:
+
+- `HostName`
+- `Port`
+- `Path`
+- `ExternalHostName`
+- `ExternalPort`
+- `External Path`
+- the user name
+
+For `Graph`:
+
+- the user name
+
+The user name is `UserName` in `AuthenticationCredentialsAssetReference`, or `EmailAddress` in `UserIdentityAssetReference` when the configuration has no credential asset.
+
+### Transition account profiles to declarative device management
+
+A declarative account configuration can take control of an account installed using a profile payload, provided the accounts are the same. This avoids the need to first remove the profile and its account, before installing the declarative equivalent. Only accounts installed using device management can be migrated.
+
+The device detects if an account configuration can be migrated by comparing properties of the new account configuration with those of any accounts of the same type installed using a profile. Control is only migrated to declarative device management when there is exactly one match for the account properties. The account properties checked are:
+
+- `EmailAddress` in `UserIdentityAssetReference`
+
+When declarative device management takes control of an account, the following occurs:
+
+1. The existing account is updated in-place with the configuration properties, without loss of account data or the need to resend account data.
+2. Any attempt to update the account via the profile payload fails.
+3. Removing the profile doesn’t remove an account controlled by declarative device management.
 
 ### Configuration availability
 

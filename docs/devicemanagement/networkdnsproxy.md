@@ -31,7 +31,7 @@ The identifier of the provider to use for this configuration. Useful for apps th
 
 In iOS and visionOS, the identifier is a bundle ID, for example, “com.example.app”.
 
-In macOS, the identifier is a composed identifier. The format of the composed identifier is either “Bundle-ID” or “Bundle-ID {Designated-Requirement}”. “Bundle-ID” is the bundle identifier string of the provider. “Designated-Requirement” is the designated requirement string the device uses to match the code signature of the provider. For example, “com.example.app” for the bundle ID format, or “com.example.app {anchor apple generic}” for the designated requirement format.
+In macOS, the identifier is a composed identifier. The format of the composed identifier is either “Bundle-ID” or “Bundle-ID {Designated-Requirement}”. “Bundle-ID” is the bundle identifier string of the provider. “Designated-Requirement” is the designated requirement string the device uses to match the code signature of the provider. For example, “com.example.app” for the bundle ID format, or “com.example.app {anchor apple generic}” for the designated requirement format. The format of the designated requirement is defined in [Inside Code Signing Requirements](https://developer.apple.com/documentation/technotes/tn3127-inside-code-signing-requirements).
 
 ### ProviderConfiguration
 
@@ -53,27 +53,7 @@ Specify `com.apple.configuration.network.dns-proxy` as the declaration type.
 
 ### Configuration availability
 
-### Configuration example
-
-This configuration sets up a DNS proxy using a Network Extension app.
-
-```json
-{
-    "Type": "com.apple.configuration.network.dns-proxy",
-    "Identifier": "EB13EE2B-5D63-4EBA-810F-5B81D07F5017",
-    "ServerToken": "E180CA9A-F089-4FA3-BBDF-94CC159C4AE8",
-    "Payload": {
-        "VisibleName": "DNS Proxy",
-        "AppBundleIdentifier": "com.example.mydnsproxyapp",
-        "ProviderComposedIdentifier": "com.example.mydnsproxyapp.mydnsproxyprovider",
-        "ProviderConfiguration": {
-            "resolver": {
-                "ipaddress": "9.9.9.9"
-            }
-        }
-    }
-}
-```
+### Configuration examples
 
 ## Topics
 

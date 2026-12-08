@@ -6,6 +6,26 @@ The declaration to configure Siri settings.
 
 ## Properties
 
+### AllowAutomaticNotes
+
+- **Type:** `boolean`
+- **Required:** No
+- **Default:** `true`
+
+If `false`, disables Siri Automatic Notes on any Apple Watch paired with an iPhone.
+
+Available: iOS 27.3+ | iPadOS 27.3+
+
+### AllowLiveRewind
+
+- **Type:** `boolean`
+- **Required:** No
+- **Default:** `true`
+
+If `false`, disables Siri Live Rewind on any Apple Watch paired with an iPhone.
+
+Available: iOS 27.3+ | iPadOS 27.3+
+
 ### AllowSiriAI
 
 - **Type:** `boolean`

@@ -6,6 +6,15 @@ A dictionary that contains shared device configuration settings.
 
 ## Properties
 
+### AuthenticatedTemporarySession
+
+- **Type:** `SettingsCommand.Command.Settings.SharedDeviceConfiguration.AuthenticatedTemporarySession`
+- **Required:** No
+
+A dictionary that contains settings for the Authenticated Guest Mode. When turned on, a user can log in with their Managed Apple Account during a temporary session. The system removes the session data when the user logs out.
+
+Available: iOS 27.3+ | iPadOS 27.3+
+
 ### AwaitUserConfiguration
 
 - **Type:** `SettingsCommand.Command.Settings.SharedDeviceConfiguration.AwaitUserConfiguration`
@@ -114,6 +123,7 @@ Available: iOS 14.5+ | iPadOS 14.5+
 
 ### Objects
 
+- [SettingsCommand.Command.Settings.SharedDeviceConfiguration.AuthenticatedTemporarySession](/documentation/devicemanagement/settingscommand/command-data.dictionary/settings-data.dictionary/shareddeviceconfiguration-data.dictionary/authenticatedtemporarysession-data.dictionary) - A dictionary that contains settings for the Authenticated Guest Mode. When turned on, a user can log in with their Managed Apple Account during a temporary session. The system removes the session data when the user logs out.
 - [SettingsCommand.Command.Settings.SharedDeviceConfiguration.AwaitUserConfiguration](/documentation/devicemanagement/settingscommand/command-data.dictionary/settings-data.dictionary/shareddeviceconfiguration-data.dictionary/awaituserconfiguration-data.dictionary) - Enables the user configuration Setup Assistant workflow.
 - [SettingsCommand.Command.Settings.SharedDeviceConfiguration.PasscodePolicy](/documentation/devicemanagement/settingscommand/command-data.dictionary/settings-data.dictionary/shareddeviceconfiguration-data.dictionary/passcodepolicy-data.dictionary) - A dictionary that contains passcode policies.
 

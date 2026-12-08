@@ -122,7 +122,12 @@ Available: macOS 15+
 - **Required:** No
 - **Allowed Values:** `Password`, `UserSecureEnclaveKey`, `SmartCard`, `OpenID`
 
-The Platform SSO authentication method to use with the extension. Requires that the SSO Extension also support the method. `OpenID` is available in macOS 27 and later.
+The Platform SSO authentication method to use with the extension. Requires the SSO extension to also support the method. Allowed values:
+
+- `Password`: The account uses a password for authentication.
+- `UserSecureEnclaveKey`: The account uses a Secure Enclave-backed key for authentication.
+- `SmartCard`: The account uses a smart card for authentication.
+- `OpenID`: The account uses OpenID for authentication. Available in macOS 27 and later. Requires `UseSharedDeviceKeys` to be `true`.
 
 ### AuthorizationGroups
 
@@ -137,7 +142,7 @@ The pairing of Authorization Rights to group names. When using this, the system 
 - **Required:** No
 - **Default:** `false`
 
-Enables using identity provider accounts at authorization prompts. Requires that `UseSharedDeviceKeys` is `true`. The system assigns groups using `AdministratorGroups`, `AdditionalGroups`, or `AuthorizationGroups`.
+Enables using identity provider accounts at authorization prompts. Requires `UseSharedDeviceKeys` to be `true`. The system assigns groups using `AdministratorGroups`, `AdditionalGroups`, or `AuthorizationGroups`.
 
 ### EnableCreateFirstUserDuringSetup
 
@@ -155,7 +160,7 @@ Available: macOS 26+
 - **Required:** No
 - **Default:** `false`
 
-Enables creating users at the Login Window with an `AuthenticationMethod` of either `Password` or `SmartCard`. Requires that `UseSharedDeviceKeys` is `true`.
+Enables creating users at the Login Window with an `AuthenticationMethod` of either `Password` or `SmartCard`. Requires `UseSharedDeviceKeys` to be `true`.
 
 ### EnableRegistrationDuringSetup
 
@@ -163,7 +168,7 @@ Enables creating users at the Login Window with an `AuthenticationMethod` of eit
 - **Required:** No
 - **Default:** `false`
 
-If `true`, the system enables the PlatformSSO registration process during Setup Assistant on devices running macOS 26 and later. Set this key to `true` when configuring PlatformSSO before enrollment using the `com.apple.psso.required` error response.
+If `true`, the system enables the Platform SSO registration process during Setup Assistant on devices running macOS 26 and later. Set this key to `true` when you use the `com.apple.psso.required` error response to configure Platform SSO before enrollment. Requires `UseSharedDeviceKeys` to be `true`.
 
 Available: macOS 26+
 
@@ -179,9 +184,9 @@ The policy to apply when using Platform SSO at FileVault unlock on a Mac with Ap
 - `RequireAuthentication`: The device requires Platform SSO authentication before proceeding. If the device is offline and `AllowOfflineGracePeriod` is enabled, then the device uses the offline `OfflineGracePeriod` to determine if the user can proceed or not. If online and the credential is incorrect, then the device requires a valid Platform SSO authentication to proceed, regardless of the `OfflineGracePeriod`. If the account isn’t registered for Platform SSO and `AllowAuthenticationGracePeriod` is enabled, then the device uses `AuthenticationGracePeriod` to determine if the user can proceed or not. Only use when `AuthenticationMethod` is `Password`.
 - `AllowOfflineGracePeriod`: The device allows the use of the `OfflineGracePeriod`. If `AllowOfflineGracePeriod` isn’t set, then the device denies offline access. Only use when `AuthenticationMethod` is `Password` and `RequireAuthentication` is enabled, or `AuthenticationMethod` is `OpenID`.
 - `AllowAuthenticationGracePeriod`: The device allows the use of the `AuthenticationGracePeriod` for other local accounts when `RequireAuthentication` is enabled. The `AuthenticationGracePeriod` starts when any of the policies are updated. If `AllowAuthenticationGracePeriod` isn’t set, then the device denies unregistered account access. Only use when `AuthenticationMethod` is `Password`.
-- `RequireTouchID`: The device requires the use of Touch ID (and not Apple Watch) for FileVault unlock. Only use when `AuthenticationMethod` is `Password` or `UserSecureEnclaveKey`.
-- `RequireTouchIDOrWatch`: The device requires the use of Touch ID or Apple Watch for FileVault unlock. Only use when `AuthenticationMethod` is `Password` or `UserSecureEnclaveKey`.
-- `AllowOpenIDForTouchIDFallback`: The device allows web login as a fallback if Touch ID fails or isn’t available. Only use when `AuthenticationMethod` is `Password` or `UserSecureEnclaveKey`.
+- `RequireTouchID`: The device requires the use of Touch ID (and not Apple Watch) for FileVault unlock. Use only when `AuthenticationMethod` is `Password` or `UserSecureEnclaveKey` and `UseSharedDeviceKeys` is `true`.
+- `RequireTouchIDOrWatch`: The device requires the use of Touch ID or Apple Watch for FileVault unlock. Use only when `AuthenticationMethod` is `Password` or `UserSecureEnclaveKey` and `UseSharedDeviceKeys` is `true`.
+- `AllowOpenIDForTouchIDFallback`: The device allows web login as a fallback if Touch ID fails or isn’t available. Use only when `AuthenticationMethod` is `Password` or `UserSecureEnclaveKey`.
 
 Available: macOS 15+
 
@@ -205,9 +210,9 @@ The policy to apply when using Platform SSO at the Login Window.
 - `RequireAuthentication`: The device requires Platform SSO authentication before proceeding. If the device is offline and `AllowOfflineGracePeriod` is enabled, then the device uses the offline `OfflineGracePeriod` to determine if the user can proceed or not. If online and the credential is incorrect, then the device requires a valid Platform SSO authentication to proceed, regardless of the `OfflineGracePeriod`. If the account isn’t registered for Platform SSO and `AllowAuthenticationGracePeriod` is enabled, then the device uses the `AuthenticationGracePeriod` to determine if the user can proceed or not. Only use when `AuthenticationMethod` is `Password`.
 - `AllowOfflineGracePeriod`: The device allows the use of the `OfflineGracePeriod`. If `AllowOfflineGracePeriod` isn’t set, then the device denies offline access. Only use when `AuthenticationMethod` is `Password` and `RequireAuthentication` is enabled, or `AuthenticationMethod` is `OpenID`.
 - `AllowAuthenticationGracePeriod`: The device allows the use of the `AuthenticationGracePeriod` for other local accounts when `RequireAuthentication` is enabled. The `AuthenticationGracePeriod` starts when any of the policies have been updated. If `AllowAuthenticationGracePeriod` isn’t set, then the device denies unregistered account access. Only use when `AuthenticationMethod` is `Password`.
-- `RequireTouchID`: The device requires the use of Touch ID (and not Apple Watch) for login. Only use when `AuthenticationMethod` is `Password` or `UserSecureEnclaveKey`.
-- `RequireTouchIDOrWatch`: The device requires the use of Touch ID or Apple Watch for login. Only use when `AuthenticationMethod` is `Password` or `UserSecureEnclaveKey`.
-- `AllowOpenIDForTouchIDFallback`: The device allows web login as fallback if Touch ID fails or isn’t available. Only use when `AuthenticationMethod` is `Password` or `UserSecureEnclaveKey`.
+- `RequireTouchID`: The device requires the use of Touch ID (and not Apple Watch) for login. Use only when `AuthenticationMethod` is `Password` or `UserSecureEnclaveKey` and `UseSharedDeviceKeys` is `true`.
+- `RequireTouchIDOrWatch`: The device requires the use of Touch ID or Apple Watch for login. Use only when `AuthenticationMethod` is `Password` or `UserSecureEnclaveKey` and `UseSharedDeviceKeys` is `true`.
+- `AllowOpenIDForTouchIDFallback`: The device allows web login as fallback if Touch ID fails or isn’t available. Use only when `AuthenticationMethod` is `Password` or `UserSecureEnclaveKey`.
 
 Available: macOS 15+
 
@@ -232,7 +237,7 @@ The permission to apply to newly created accounts at login. Allowed values:
 - `Standard`: The account is a standard user.
 - `Admin`: The system adds the account to the local administrators group.
 - `Groups`: The system assigns groups to the account using `AdministratorGroups`, `AdditionalGroups`, or `AuthorizationGroups`.
-- `Temporary`: The system uses a temporary session configuration for newly created accounts at login.
+- `Temporary`: The system uses a temporary session configuration for newly created accounts at login. Requires `UseSharedDeviceKeys` to be `true`.
 
 ### NonPlatformSSOAccounts
 
@@ -292,9 +297,9 @@ The policy to apply when using Platform SSO at screensaver unlock.
 - `AllowOfflineGracePeriod`: The device allows the use of the `OfflineGracePeriod`. If `AllowOfflineGracePeriod` isn’t set, then the device denies offline access. Only use when `AuthenticationMethod` is `Password` and `RequireAuthentication` is enabled, or `AuthenticationMethod` is `OpenID`.
 - `AllowAuthenticationGracePeriod`: The device allows the use of the `AuthenticationGracePeriod` for other local accounts when `RequireAuthentication` is enabled. The `AuthenticationGracePeriod` starts when any of the policies have been updated. If `AllowAuthenticationGracePeriod` isn’t set, then the device denies the unregistered account access. Only use when `AuthenticationMethod` is `Password`.
 - `AllowTouchIDOrWatchForUnlock`: The device allows Touch ID or Apple Watch to unlock the screensaver instead of Platform SSO authentication when `RequireAuthentication` is enabled. Only use when `AuthenticationMethod` is `Password`.
-- `RequireTouchID`: The device requires the use of Touch ID (and not Apple Watch) for unlock. Only use when `AuthenticationMethod` is `Password` or `UserSecureEnclaveKey`.
-- `RequireTouchIDOrWatch`: The device requires the use of Touch ID or Apple Watch for unlock. Only use when `AuthenticationMethod` is `Password` or `UserSecureEnclaveKey`.
-- `AllowOpenIDForTouchIDFallback`: The device allows web login as fallback if Touch ID fails or isn’t available. Only use when `AuthenticationMethod` is `Password` or `UserSecureEnclaveKey`.
+- `RequireTouchID`: The device requires the use of Touch ID (and not Apple Watch) for unlock. Use only when `AuthenticationMethod` is `Password` or `UserSecureEnclaveKey` and `UseSharedDeviceKeys` is `true`.
+- `RequireTouchIDOrWatch`: The device requires the use of Touch ID or Apple Watch for unlock. Use only when `AuthenticationMethod` is `Password` or `UserSecureEnclaveKey` and `UseSharedDeviceKeys` is `true`.
+- `AllowOpenIDForTouchIDFallback`: The device allows web login as fallback if Touch ID fails or isn’t available. Use only when `AuthenticationMethod` is `Password` or `UserSecureEnclaveKey`.
 
 Available: macOS 15+
 

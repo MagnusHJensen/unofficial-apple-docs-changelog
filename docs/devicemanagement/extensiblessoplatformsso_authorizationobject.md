@@ -33,7 +33,7 @@ The pairing of Authorization Rights to group names. When using this, the system 
 - **Required:** No
 - **Default:** `false`
 
-Enables using identity provider accounts at authorization prompts. Requires that `UseSharedDeviceKeys` is `true`. The system assigns groups using `AdministratorGroups`, `AdditionalGroups`, or `AuthorizationGroups`.
+Enables using identity provider accounts at authorization prompts. Requires `UseSharedDeviceKeys` to be `true`. The system assigns groups using `AdministratorGroups`, `AdditionalGroups`, or `AuthorizationGroups`.
 
 ### UserAuthorizationMode
 
