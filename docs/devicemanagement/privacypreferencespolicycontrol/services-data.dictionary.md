@@ -11,7 +11,7 @@ The privacy policy control services dictionary that controls access on a per app
 - **Type:** `[PrivacyPreferencesPolicyControl.Services.Identity]`
 - **Required:** No
 
-Specifies the policies for the app via the Accessibility subsystem. In macOS 27.0, the device shows a non-blocking notification for each application when this setting is applied, and it allows the user to make changes to the setting in the System Settings app. In macOS 27.3, the device shows a non-blocking notification for each application when this setting is applied, and it allows the user to make changes to the setting in the System Settings app.
+Specifies the policies for the app via the Accessibility subsystem. In macOS 27.0, the device shows a non-blocking notification for each application when this setting is applied, and it allows the user to make changes to the setting in the System Settings app. In macOS 27.3, the device shows a non-blocking notification for each application when this setting is applied, and it prevents the user from making changes to the setting in the System Settings app.
 
 Deprecated: use the `Privacy` key in the declarative management `com.apple.configuration.app.settings` configuration.
 

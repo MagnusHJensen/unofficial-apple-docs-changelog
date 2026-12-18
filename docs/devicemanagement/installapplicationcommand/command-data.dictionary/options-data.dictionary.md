@@ -20,5 +20,5 @@ The app’s purchase type, which must be one of the following values:
 
 Set this value to `1` to install first-party apps without user login to the iTunes Store, such as Mail or Safari, or to install an iOS app with user enrollment.
 
-PurchaseMethod:0 remains supported for regions where app licensing isn’t available, but it should generally be avoided as it relies on the user’s personal purchase history.
+Purchase method `0` remains supported for regions where app licensing isn’t available, but it should generally be avoided as it relies on the user’s personal purchase history.
 

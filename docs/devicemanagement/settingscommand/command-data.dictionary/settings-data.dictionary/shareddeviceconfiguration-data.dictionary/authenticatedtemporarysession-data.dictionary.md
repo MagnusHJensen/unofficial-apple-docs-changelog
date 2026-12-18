@@ -18,5 +18,5 @@ If `true`, the Shared iPad turns on Authenticated Guest Mode.
 - **Type:** `boolean`
 - **Required:** No
 
-If `true`, the device uses the password of the Managed Apple Account as the device passcode during Authenticated Guest Mode.
+If `true`, the device uses the password of the Managed Apple Account as the device passcode during Authenticated Guest Mode. This setting only supports Managed Apple Accounts that use native authentication, not federated authentication.
 
