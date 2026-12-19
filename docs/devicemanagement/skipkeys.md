@@ -453,15 +453,6 @@ The key to skip the “Where is this Apple TV?” screen.
 
 Available: tvOS 11.4+
 
-### UnlockWithWatch
-
-- **Type:** `string`
-- **Required:** No
-
-The key to skip the “Unlock with Apple Watch” screen.
-
-Available: macOS 15+
-
 ### UpdateCompleted
 
 - **Type:** `string`

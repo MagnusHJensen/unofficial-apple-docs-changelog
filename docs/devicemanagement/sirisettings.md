@@ -14,6 +14,8 @@ The declaration to configure Siri settings.
 
 If `false`, disables Siri Automatic Notes on any Apple Watch paired with an iPhone.
 
+> 
+
 Available: iOS 27.3+ | iPadOS 27.3+
 
 ### AllowLiveRewind
@@ -23,6 +25,8 @@ Available: iOS 27.3+ | iPadOS 27.3+
 - **Default:** `true`
 
 If `false`, disables Siri Live Rewind on any Apple Watch paired with an iPhone.
+
+> 
 
 Available: iOS 27.3+ | iPadOS 27.3+
 
